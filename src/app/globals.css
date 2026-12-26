@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --sky-bg: #eaf0f5;
+  --cloud-card: #ffffff;
+  --cloud-soft: #f5f8fb;
+  --mist-border: #d3dfe9;
+  --ink: #1e3142;
+  --ink-muted: #53697d;
+  --rain-blue: #2b6cb0;
+  --sage: #2f855a;
+  --amber: #b7791f;
+  --berry: #b83246;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--sky-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  background-image: linear-gradient(180deg, #dce6ef 0%, #eaf0f5 28%, #eef3f7 100%);
+  min-height: 100vh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rainfall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-38px, 240px, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.rain-drop {
+  position: absolute;
+  top: -24px;
+  width: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(226, 238, 249, 0.72) 100%);
+  animation-name: rainfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rain-drop {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c2d0dc;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb3c5;
+}

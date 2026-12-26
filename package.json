@@ -1,0 +1,27 @@
+{
+  "name": "rainy-evals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Friendly 50-question evaluation suite for RAG chatbots with built-in grading, live ask-mcp & custom endpoint support, abstention checks, and CSV/JSON/Markdown export.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/eval/__tests__/eval.test.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
