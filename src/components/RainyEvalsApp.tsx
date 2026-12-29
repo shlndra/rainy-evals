@@ -297,11 +297,11 @@ export function RainyEvalsApp() {
       >
         <RainBackdrop active={rainOn} />
 
-        <div className="relative mx-auto max-w-[1160px] px-5 py-7 sm:px-8 sm:py-8">
+        <div className="relative mx-auto max-w-[1160px] px-3.5 py-5 sm:px-8 sm:py-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-3.5">
+            <div className="flex min-w-0 items-start gap-3 sm:gap-3.5">
               {/* Friendly minimal umbrella SVG */}
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20">
+              <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20">
                 <svg
                   width="24"
                   height="24"
@@ -318,26 +318,26 @@ export function RainyEvalsApp() {
                   <path d="M12 2v1" />
                 </svg>
               </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h1 className="text-[22px] font-bold tracking-tight text-white">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <h1 className="text-[20px] sm:text-[22px] font-bold tracking-tight text-white">
                     rainy-evals
                   </h1>
                   <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] text-[#dbe9f6]">
                     {questions.length} questions
                   </span>
                 </div>
-                <p className="mt-1 max-w-[580px] text-[14px] leading-relaxed text-[#dce8f3]">
+                <p className="mt-1 max-w-[580px] text-[13px] sm:text-[14px] leading-relaxed text-[#dce8f3]">
                   A calm, friendly scorecard to test how many questions your RAG chatbot gets right — including 10 trick questions to see if it politely declines instead of guessing.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex w-full sm:w-auto items-center gap-2">
               <button
                 type="button"
                 onClick={() => setRainOn((r) => !r)}
-                className="rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="rounded-xl border border-white/25 bg-white/10 px-3 py-2 sm:py-1.5 text-[12px] font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 {rainOn ? "Rain: On" : "Rain: Off"}
               </button>
@@ -345,7 +345,7 @@ export function RainyEvalsApp() {
                 href="https://github.com/shlndra/rainy-evals"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-[12px] font-medium text-[#e7f1fa] transition hover:bg-white/20"
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 sm:py-1.5 text-[12px] font-medium text-[#e7f1fa] transition hover:bg-white/20"
               >
                 GitHub
               </a>
@@ -354,11 +354,11 @@ export function RainyEvalsApp() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1160px] flex-1 space-y-5 px-5 py-6 sm:px-8">
+      <main className="mx-auto w-full max-w-[1160px] flex-1 space-y-4 sm:space-y-5 px-3.5 py-4 sm:px-8 sm:py-6">
         {/* Bot Selection & Run Controls */}
-        <section className="rounded-2xl border border-[#d3dfe9] bg-white p-5 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
+        <section className="rounded-2xl border border-[#d3dfe9] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-3.5 sm:space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {TARGET_META.map((m) => {
                 const active = target === m.id;
                 return (
@@ -373,7 +373,7 @@ export function RainyEvalsApp() {
                       }
                     }}
                     title={m.hint}
-                    className={`rounded-xl border px-3.5 py-2 text-[13px] font-medium transition disabled:opacity-50 ${
+                    className={`rounded-xl border px-3 py-2.5 sm:px-3.5 sm:py-2 text-[12.5px] sm:text-[13px] font-medium transition disabled:opacity-50 ${
                       active
                         ? "border-[#2b6cb0] bg-[#edf4fb] text-[#1d4e89]"
                         : "border-[#d3dfe9] bg-[#f7f9fb] text-[#455a6e] hover:border-[#a7bdd0] hover:text-[#1e3142]"
@@ -385,11 +385,11 @@ export function RainyEvalsApp() {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowAdd((v) => !v)}
-                className="rounded-xl border border-[#d3dfe9] bg-white px-3.5 py-2 text-[13px] font-medium text-[#3b5165] transition hover:bg-[#f4f7fa]"
+                className="flex-1 sm:flex-none rounded-xl border border-[#d3dfe9] bg-white px-3.5 py-2.5 sm:py-2 text-[13px] font-medium text-[#3b5165] transition hover:bg-[#f4f7fa]"
               >
                 {showAdd ? "Close Form" : "+ Add Question"}
               </button>
@@ -399,7 +399,7 @@ export function RainyEvalsApp() {
                   onClick={() => {
                     cancelRef.current = true;
                   }}
-                  className="rounded-xl bg-[#b83246] px-5 py-2 text-[13px] font-semibold text-white transition hover:bg-[#9b2739]"
+                  className="flex-1 sm:flex-none rounded-xl bg-[#b83246] px-4 sm:px-5 py-2.5 sm:py-2 text-[13px] font-semibold text-white transition hover:bg-[#9b2739]"
                 >
                   Stop ({progressCount}/{questions.length})
                 </button>
@@ -407,7 +407,7 @@ export function RainyEvalsApp() {
                 <button
                   type="button"
                   onClick={() => void runEvalSuite()}
-                  className="rounded-xl bg-[#2b6cb0] px-5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#235891]"
+                  className="flex-1 sm:flex-none rounded-xl bg-[#2b6cb0] px-4 sm:px-5 py-2.5 sm:py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#235891]"
                 >
                   Run {questions.length}-Question Eval
                 </button>
@@ -502,18 +502,18 @@ export function RainyEvalsApp() {
         </section>
 
         {/* Big Friendly Scorecard + 50-Raindrop Grid */}
-        <section className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <div className="rounded-2xl border border-[#d3dfe9] bg-white p-6 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-5">
+        <section className="grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="min-w-0 rounded-2xl border border-[#d3dfe9] bg-white p-4 sm:p-6 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-4 sm:space-y-5">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#60768b]">
                   Scorecard
                 </div>
-                <div className="mt-1 flex items-baseline gap-2.5">
-                  <span className="font-mono text-[44px] font-bold leading-none tracking-tight text-[#1e3142] tabular-nums">
+                <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
+                  <span className="font-mono text-[36px] sm:text-[44px] font-bold leading-none tracking-tight text-[#1e3142] tabular-nums">
                     {summary.correct}
                   </span>
-                  <span className="font-mono text-[22px] text-[#6b8094] tabular-nums">
+                  <span className="font-mono text-[19px] sm:text-[22px] text-[#6b8094] tabular-nums">
                     / {questions.length}
                   </span>
                   <span className="rounded-full bg-[#eef8f2] border border-[#bfe2cd] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-[#226644] tabular-nums">
@@ -610,7 +610,7 @@ export function RainyEvalsApp() {
           </div>
 
           {/* Interactive 50-Drop Matrix */}
-          <div className="rounded-2xl border border-[#d3dfe9] bg-white p-6 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-4">
+          <div className="min-w-0 rounded-2xl border border-[#d3dfe9] bg-white p-4 sm:p-6 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-[14px] font-semibold text-[#1e3142]">
@@ -622,7 +622,7 @@ export function RainyEvalsApp() {
               </div>
             </div>
 
-            <div className="grid grid-cols-10 gap-1.5">
+            <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
               {questions.map((q) => {
                 const res = resultMap.get(q.id);
                 const cls = res
@@ -634,7 +634,7 @@ export function RainyEvalsApp() {
                     type="button"
                     onClick={() => jumpToQuestion(q.id)}
                     title={`#${q.id} (${q.category}): ${q.question}`}
-                    className={`flex h-8 w-full items-center justify-center rounded-lg border font-mono text-[11px] font-semibold transition hover:scale-105 tabular-nums ${cls}`}
+                    className={`flex h-9 sm:h-8 w-full items-center justify-center rounded-lg border font-mono text-[11.5px] sm:text-[11px] font-semibold transition hover:scale-105 tabular-nums ${cls}`}
                   >
                     {q.id}
                   </button>
@@ -660,19 +660,19 @@ export function RainyEvalsApp() {
         </section>
 
         {/* Friendly Quick Ask Sandbox */}
-        <section className="rounded-2xl border border-[#d3dfe9] bg-white p-5 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-3">
-          <form onSubmit={(e) => void handleQuickAsk(e)} className="flex flex-wrap gap-2.5">
+        <section className="rounded-2xl border border-[#d3dfe9] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(30,49,66,0.05)] space-y-3">
+          <form onSubmit={(e) => void handleQuickAsk(e)} className="flex flex-col sm:flex-row gap-2.5">
             <input
               type="text"
               value={quickQ}
               onChange={(e) => setQuickQ(e.target.value)}
               placeholder="Try your own question against the active RAG chatbot…"
-              className="min-w-[240px] flex-1 rounded-xl border border-[#cbd7e3] bg-[#f7f9fb] px-4 py-2 text-[13.5px] text-[#1e3142] focus:border-[#2b6cb0] focus:bg-white focus:outline-none"
+              className="min-w-0 flex-1 rounded-xl border border-[#cbd7e3] bg-[#f7f9fb] px-4 py-2.5 sm:py-2 text-[13.5px] text-[#1e3142] focus:border-[#2b6cb0] focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
               disabled={quickLoading || !quickQ.trim()}
-              className="rounded-xl border border-[#2b6cb0] bg-[#edf4fb] px-4 py-2 text-[13px] font-semibold text-[#1d4e89] hover:bg-[#dceaf7] disabled:opacity-45"
+              className="w-full sm:w-auto rounded-xl border border-[#2b6cb0] bg-[#edf4fb] px-4 py-2.5 sm:py-2 text-[13px] font-semibold text-[#1d4e89] hover:bg-[#dceaf7] disabled:opacity-45"
             >
               {quickLoading ? "Asking…" : "Ask Bot"}
             </button>
@@ -699,14 +699,14 @@ export function RainyEvalsApp() {
 
         {/* Detailed 50-Question Results List */}
         <section className="rounded-2xl border border-[#d3dfe9] bg-white shadow-[0_1px_3px_rgba(30,49,66,0.05)] overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5ecf2] bg-[#f7f9fb] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5ecf2] bg-[#f7f9fb] px-3.5 py-3 sm:px-5 sm:py-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
               {(["all", "correct", "partial", "wrong"] as const).map((v) => (
                 <button
                   key={v}
                   type="button"
                   onClick={() => setVerdictFilter(v)}
-                  className={`rounded-lg border px-3 py-1 text-[12px] font-medium capitalize transition ${
+                  className={`rounded-lg border px-3 py-1.5 sm:py-1 text-[12px] font-medium capitalize transition ${
                     verdictFilter === v
                       ? "border-[#1e3142] bg-[#1e3142] text-white"
                       : "border-[#d3dfe9] bg-white text-[#455a6e] hover:border-[#a7bdd0]"
@@ -717,11 +717,11 @@ export function RainyEvalsApp() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full sm:w-auto flex-col sm:flex-row sm:items-center gap-2">
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value as "all" | EvalCategory)}
-                className="rounded-lg border border-[#d3dfe9] bg-white px-2.5 py-1.5 text-[12px] text-[#3b5165]"
+                className="w-full sm:w-auto rounded-lg border border-[#d3dfe9] bg-white px-2.5 py-2 sm:py-1.5 text-[12px] text-[#3b5165]"
               >
                 <option value="all">All categories</option>
                 <option value="Transformers">Transformers</option>
@@ -736,7 +736,7 @@ export function RainyEvalsApp() {
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Search questions…"
-                className="w-[180px] rounded-lg border border-[#d3dfe9] bg-white px-3 py-1.5 text-[12px] text-[#1e3142] focus:border-[#2b6cb0] focus:outline-none"
+                className="w-full sm:w-[190px] rounded-lg border border-[#d3dfe9] bg-white px-3 py-2 sm:py-1.5 text-[12px] text-[#1e3142] focus:border-[#2b6cb0] focus:outline-none"
               />
             </div>
           </div>
@@ -761,14 +761,14 @@ export function RainyEvalsApp() {
                     <button
                       type="button"
                       onClick={() => setExpandedId(isOpen ? null : item.question.id)}
-                      className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition hover:bg-[#f5f8fb]"
+                      className="flex w-full items-start sm:items-center justify-between gap-2.5 sm:gap-3 px-3.5 py-3.5 sm:px-5 text-left transition hover:bg-[#f5f8fb]"
                     >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="w-7 shrink-0 font-mono text-[12px] text-[#6b8094] tabular-nums">
+                      <div className="flex min-w-0 items-start sm:items-center gap-2.5 sm:gap-3">
+                        <span className="w-7 shrink-0 pt-0.5 sm:pt-0 font-mono text-[11.5px] sm:text-[12px] text-[#6b8094] tabular-nums">
                           #{item.question.id}
                         </span>
                         <div className="min-w-0">
-                          <div className="truncate text-[13.5px] font-medium text-[#1e3142]">
+                          <div className="line-clamp-2 sm:truncate text-[13.5px] font-medium text-[#1e3142]">
                             {item.question.question}
                           </div>
                           <div className="mt-0.5 text-[11.5px] text-[#60768b]">
@@ -790,7 +790,7 @@ export function RainyEvalsApp() {
                     </button>
 
                     {isOpen && (
-                      <div className="space-y-3 border-t border-[#eaf0f5] px-5 py-4 text-[13px]">
+                      <div className="space-y-3 border-t border-[#eaf0f5] px-3.5 py-4 sm:px-5 text-[13px]">
                         <div className="grid gap-3 md:grid-cols-2">
                           <div className="rounded-xl border border-[#d9e4ee] bg-white p-3.5 space-y-1">
                             <div className="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#60768b]">
@@ -839,7 +839,7 @@ export function RainyEvalsApp() {
       </main>
 
       <footer className="border-t border-[#d3dfe9] bg-white/80">
-        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-[12px] text-[#60768b] sm:px-8">
+        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2 px-3.5 py-3.5 text-[12px] text-[#60768b] sm:px-8">
           <span>
             rainy-evals — transparent multi-signal grading (fact coverage, answer similarity, citations, abstention) · MIT License
           </span>
